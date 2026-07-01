@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Summarizer — NovaMind AI</title>
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <link rel="stylesheet" href="assets/css/youtube.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container">
+        <a class="logo" href="index.html"><span class="logo-mark"></span><span>NovaMind AI</span></a>
+        <div class="nav-links">
+          <a href="index.html#features">Features</a>
+          <a href="chat.html">Chat</a>
+        </div>
+        <div class="nav-actions">
+          <a class="button" href="login.html">Log in</a>
+          <a class="button button-primary" href="chat.html">Try free</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="yt-app">
+      <div class="yt-container">
+        <div class="yt-header">
+          <h1>YouTube <span class="gradient-text">Summarizer</span></h1>
+          <p>Paste any YouTube link, tell AI what you need, and get a custom summary instantly.</p>
+        </div>
+
+        <div class="yt-card">
+          <label class="yt-label" for="ytUrl">YouTube URL</label>
+          <input id="ytUrl" class="yt-input" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+
+          <label class="yt-label" for="ytRequirement" style="margin-top:18px">Your Requirement</label>
+          <textarea id="ytRequirement" class="yt-textarea" placeholder="e.g. Summarize this video in simple Hindi with key points"></textarea>
+
+          <div class="yt-row" style="margin-top:18px">
+            <div>
+              <label class="yt-label" for="ytModel">Provider</label>
+              <select id="ytModel" class="yt-select">
+                <option value="gemini">Gemini</option>
+                <option value="groq">Groq</option>
+                <option value="openrouter">OpenRouter</option>
+                <option value="ollama">Ollama (local)</option>
+              </select>
+            </div>
+            <div>
+              <label class="yt-label" for="ytAiModel">AI Model</label>
+              <select id="ytAiModel" class="yt-select">
+                <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+                <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+                <option value="llama-3.3-70b-versatile">Llama 3.3 70B</option>
+                <option value="openai/gpt-oss-120b">GPT-OSS 120B</option>
+                <option value="mistral:latest">Ollama Mistral</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="yt-label" style="margin-top:18px">Quick Presets</label>
+          <div id="ytPresets" class="yt-presets"></div>
+
+          <div class="yt-error" id="ytError"></div>
+
+          <button id="ytGenerate" class="yt-generate">
+            <span class="yt-spinner"></span>
+            <span class="yt-btn-text">Generate Summary</span>
+          </button>
+        </div>
+
+        <div id="ytResult" class="yt-card yt-result">
+          <div class="yt-result-header">
+            <h2 class="yt-result-title" id="ytResultTitle">Summary</h2>
+            <div class="yt-result-actions">
+              <button class="yt-icon-btn" id="ytCopyBtn" title="Copy summary" aria-label="Copy summary">📋</button>
+              <button class="yt-icon-btn" id="ytCopyFullBtn" title="Copy full text" aria-label="Copy full text">📄</button>
+              <button class="yt-icon-btn" id="ytDownloadTxtBtn" title="Download as TXT" aria-label="Download TXT">⬇</button>
+              <button class="yt-icon-btn" id="ytDownloadPdfBtn" title="Download as PDF" aria-label="Download PDF">📕</button>
+            </div>
+          </div>
+
+          <div class="yt-section-title">Summary</div>
+          <div class="yt-summary-text" id="ytSummaryText"></div>
+
+          <div id="ytKeyPointsSection" style="margin-top:24px">
+            <div class="yt-section-title">Key Points</div>
+            <ul class="yt-key-points" id="ytKeyPoints"></ul>
+          </div>
+
+          <div id="ytTimestampsSection" style="margin-top:24px">
+            <div class="yt-section-title">Timestamps</div>
+            <ul class="yt-timestamps" id="ytTimestamps"></ul>
+          </div>
+
+          <div id="ytFramesSection" style="margin-top:24px;display:none">
+            <div class="yt-section-title">Key Moments</div>
+            <div class="yt-frames-grid" id="ytFramesGrid"></div>
+          </div>
+
+          <div class="yt-full">
+            <button class="yt-full-toggle" id="ytFullToggle">Show full response</button>
+            <div class="yt-full-content" id="ytFullContent"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner container">
+        <a class="logo" href="index.html"><span class="logo-mark"></span><span>NovaMind AI</span></a>
+        <span>&copy; 2026 NovaMind AI. Built for better work.</span>
+        <span><a href="index.html#faq">Help</a> &middot; <a href="login.html">Account</a></span>
+      </div>
+    </footer>
+
+    <div id="ytModal" class="fixed inset-0 z-50 flex items-center justify-center hidden" role="dialog" aria-modal="true" aria-label="Image preview">
+      <div id="ytModalBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-md transition-opacity duration-300"></div>
+      <div id="ytModalPanel" class="relative w-full max-w-4xl mx-3 sm:mx-4 max-h-[95vh] overflow-hidden rounded-2xl border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.5)] transition-all duration-300 scale-95 opacity-0" style="background:rgba(10,14,36,0.96)">
+        <div class="absolute top-3 right-3 z-20 flex items-center gap-2">
+          <span id="ytModalCounter" class="px-2.5 py-1 rounded-full bg-black/50 text-white/70 text-xs font-medium backdrop-blur-sm border border-white/10">1 / 1</span>
+          <button id="ytModalClose" class="w-8 h-8 flex items-center justify-center rounded-full bg-black/50 text-white/70 hover:text-white hover:bg-black/70 transition-all border border-white/10 text-sm backdrop-blur-sm" aria-label="Close modal">✕</button>
+        </div>
+        <div class="relative bg-black/80 flex items-center justify-center" style="min-height:280px;max-height:55vh">
+          <button id="ytModalPrev" class="absolute left-2 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-black/50 text-white/70 hover:text-white hover:bg-black/70 transition-all border border-white/10 backdrop-blur-sm text-lg" aria-label="Previous image">‹</button>
+          <button id="ytModalNext" class="absolute right-2 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-black/50 text-white/70 hover:text-white hover:bg-black/70 transition-all border border-white/10 backdrop-blur-sm text-lg" aria-label="Next image">›</button>
+          <img id="ytModalImage" class="w-full h-full object-contain" src="" alt="Frame preview" style="max-height:55vh" />
+          <div id="ytModalTimestampBadge" class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-sm text-white text-xs sm:text-sm font-medium border border-white/10 hidden">0:00</div>
+        </div>
+        <div class="p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <h3 id="ytModalTitle" class="text-base sm:text-lg font-semibold text-white truncate">Key Moment</h3>
+              <p id="ytModalDescription" class="text-xs sm:text-sm text-slate-400 mt-0.5">Important scene from this video</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="ytModalYoutube" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-red-600/90 hover:bg-red-500 text-white text-xs sm:text-sm font-medium transition-all hover:scale-[1.03] active:scale-95">▶ Open in YouTube</button>
+            <button id="ytModalDownload" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-purple-600/90 hover:bg-purple-500 text-white text-xs sm:text-sm font-medium transition-all hover:scale-[1.03] active:scale-95">⬇ Download</button>
+            <button id="ytModalShare" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-700/70 hover:bg-slate-600 text-slate-200 text-xs sm:text-sm font-medium transition-all hover:scale-[1.03] active:scale-95">🔗 Share</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="yt-toast" id="ytToast"></div>
+
+    <script src="assets/js/youtube/transcript.js"></script>
+    <script src="assets/js/youtube/download.js"></script>
+    <script src="assets/js/youtube/summarizer.js"></script>
+  </body>
+</html>

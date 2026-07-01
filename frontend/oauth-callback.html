@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signing in — NovaMind AI</title>
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <main>
+      <section class="status-card card">
+        <div class="status-orb" id="statusIcon">◌</div>
+        <h1 style="margin:0;letter-spacing:-.04em">Completing sign in</h1>
+        <p id="status" style="color:var(--muted)">Connecting your Google account…</p>
+        <a id="loginAction" class="button button-primary" href="login.html" style="display:none;margin-top:16px">Return to login</a>
+      </section>
+    </main>
+    <script>
+      const fragment = new URLSearchParams(location.hash.slice(1));
+      const query = new URLSearchParams(location.search);
+      const token = fragment.get('access_token');
+      const error = query.get('error');
+      if (token) {
+        localStorage.setItem('token', token);
+        localStorage.removeItem('guestMessages');
+        localStorage.removeItem('guestMessagesUsed');
+        document.getElementById('statusIcon').textContent = '✓';
+        document.getElementById('status').textContent = 'Signed in successfully. Opening your chat…';
+        setTimeout(() => location.replace('chat.html'), 500);
+      } else {
+        document.getElementById('statusIcon').textContent = '!';
+        document.getElementById('status').textContent = error || 'Google sign-in could not be completed.';
+        document.getElementById('loginAction').style.display = 'inline-flex';
+      }
+    </script>
+  </body>
+</html>

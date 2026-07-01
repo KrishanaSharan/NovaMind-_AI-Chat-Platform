@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat with NovaMind AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --page: #0c1230;
+        --sidebar: #090e27;
+        --panel: #141b3e;
+        --panel-hover: #192249;
+        --line: rgba(126, 141, 226, .2);
+        --muted: #929bbb;
+        --purple: #a238f2;
+        --blue: #4385ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        overflow: hidden;
+        color: #f7f8ff;
+        background: var(--page);
+        font: 400 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(circle at 65% 10%, rgba(73, 77, 255, .09), transparent 30%);
+      }
+      button, select, textarea { font: inherit; }
+      button { color: inherit; }
+      .app-shell { display: flex; height: 100dvh; }
+      body.sidebar-collapsed .sidebar { width:0; flex-basis:0; overflow:hidden; padding:0; border-right:0; }
+      body.sidebar-collapsed .composer-area { left:0; }
+      body.sidebar-collapsed #openSidebarBtn { display:grid; }
+      .sidebar {
+        position: relative;
+        z-index: 30;
+        width: 250px;
+        flex: 0 0 250px;
+        display: flex;
+        flex-direction: column;
+        padding: 20px 14px 14px;
+        border-right: 1px solid var(--line);
+        background: var(--sidebar);
+        transition: transform .25s ease;
+      }
+      .brand-row { height: 45px; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+      .brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
+      .brand-mark, .assistant-dot {
+        display: grid;
+        place-items: center;
+        color: white;
+        background: linear-gradient(135deg, var(--purple), var(--blue));
+        box-shadow: 0 8px 24px rgba(91, 77, 255, .28);
+      }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .brand-mark::after { content: "●●"; font-size: 7px; letter-spacing: 2px; }
+      .icon-btn {
+        width: 36px; height: 36px; border: 0; border-radius: 9px;
+        display: grid; place-items: center; background: transparent; cursor: pointer;
+      }
+      .icon-btn:hover { background: rgba(255,255,255,.06); }
+      .new-chat {
+        width: 100%;
+        height: 44px;
+        margin: 22px 0 20px;
+        border: 0;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 0 14px;
+        background: linear-gradient(105deg, var(--purple), var(--blue));
+        box-shadow: 0 12px 30px rgba(86, 69, 255, .25);
+        cursor: pointer;
+        font-weight: 650;
+      }
+      .new-chat:hover { filter: brightness(1.08); transform: translateY(-1px); }
+      .sidebar-nav { display: grid; gap: 5px; }
+      .side-action {
+        width: 100%;
+        min-height: 40px;
+        border: 0;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 0 11px;
+        color: #aeb6d3;
+        background: transparent;
+        cursor: pointer;
+        text-align: left;
+        font-size: 13px;
+      }
+      .side-action:hover, .side-action.active { color: #fff; background: rgba(100, 86, 255, .13); }
+      .side-icon { width: 17px; text-align: center; color: #8793bd; }
+      .history-label { padding: 18px 11px 7px; color: #697494; font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+      #chatList { min-height: 0; overflow-y: auto; }
+      #chatList button {
+        width: 100%;
+        border: 0 !important;
+        border-radius: 8px !important;
+        padding: 8px 11px !important;
+        color: #aeb6d3;
+        background: transparent !important;
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #chatList button:hover { color: #fff; background: rgba(255,255,255,.05) !important; }
+      .guest-card { margin-top: auto; padding: 13px 9px 3px; border-top: 1px solid var(--line); }
+      .guest-meter { height: 4px; overflow: hidden; margin: 9px 0 11px; border-radius: 999px; background: #242c53; }
+      #guestMeterFill { height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--purple), var(--blue)); transition: width .25s; }
+      .login-button {
+        display: block;
+        padding: 8px 10px;
+        border: 1px solid rgba(124, 111, 255, .35);
+        border-radius: 8px;
+        text-align: center;
+        text-decoration: none;
+        color: #d9dcff;
+        background: rgba(89, 73, 220, .1);
+        font-size: 12px;
+        font-weight: 650;
+      }
+      .main-shell { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; background: linear-gradient(145deg, #0d1331, #0b102b); }
+      .topbar {
+        height: 64px;
+        flex: 0 0 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 25px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(10, 15, 39, .38);
+        backdrop-filter: blur(14px);
+      }
+      .model-picker { position: relative; }
+      .model-button { border: 0; border-radius: 9px; padding: 8px 10px; color: #dfe3f5; background: transparent; font-weight: 650; cursor: pointer; }
+      .model-button:hover { background: rgba(255,255,255,.05); }
+      .model-menu {
+        position: absolute; top: 44px; left: 0; width: min(340px, calc(100vw - 28px));
+        display: none; overflow: hidden; border: 1px solid var(--line); border-radius: 14px;
+        background: rgba(11, 16, 42, .98); box-shadow: 0 22px 60px rgba(0,0,0,.42); backdrop-filter: blur(18px);
+      }
+      .model-menu.open { display: block; }
+      .model-menu-title { padding: 13px 15px 8px; color: #737fa3; font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+      .model-option { width:100%; border:0; display:grid; grid-template-columns:34px 1fr auto; align-items:center; gap:10px; padding:11px 14px; color:#dfe3f5; background:transparent; text-align:left; cursor:pointer; }
+      .model-option:hover { background:rgba(105,87,255,.12); }
+      .model-option.active { background:rgba(105,87,255,.17); }
+      .model-logo { width:30px; height:30px; display:grid; place-items:center; border-radius:9px; background:#19224b; font-size:12px; font-weight:800; }
+      .model-copy strong { display:block; font-size:13px; }
+      .model-copy span { display:block; color:#7883a7; font-size:10px; }
+      .model-check { color:#9c78ff; }
+      .top-actions { display: flex; align-items: center; gap: 9px; }
+      .login-link, .signup-link { border-radius: 9px; padding: 8px 15px; font-size: 13px; font-weight: 650; text-decoration: none; }
+      .login-link { border: 1px solid var(--line); color: #d7daeb; }
+      .login-link:hover { border-color: rgba(131, 113, 255, .45); }
+      .signup-link { background: linear-gradient(105deg, var(--purple), var(--blue)); box-shadow: 0 9px 24px rgba(86, 69, 255, .22); }
+      .user-menu { position: relative; }
+      .user-trigger {
+        min-height: 42px; border: 1px solid var(--line); border-radius: 12px;
+        display: flex; align-items: center; gap: 10px; padding: 5px 9px 5px 6px;
+        color: #eef0fa; background: rgba(18, 25, 59, .72); cursor: pointer;
+      }
+      .user-trigger:hover { border-color: rgba(132, 111, 255, .45); background: #151d42; }
+      .user-avatar {
+        width: 31px; height: 31px; flex: 0 0 31px; display: grid; place-items: center;
+        border-radius: 9px; color: white; background: linear-gradient(135deg, var(--purple), var(--blue));
+        font-size: 11px; font-weight: 800; box-shadow: 0 7px 18px rgba(83, 66, 235, .24);
+      }
+      .user-trigger-copy { min-width: 0; text-align: left; }
+      .user-trigger-copy strong { display: block; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 1.2; }
+      .user-trigger-copy span { display: block; color: #808aaa; font-size: 9px; line-height: 1.3; }
+      .user-dropdown {
+        position: absolute; top: 50px; right: 0; width: 265px; display: none;
+        overflow: hidden; border: 1px solid var(--line); border-radius: 14px;
+        background: rgba(10, 15, 40, .98); box-shadow: 0 22px 55px rgba(0,0,0,.4); backdrop-filter: blur(16px);
+      }
+      .user-dropdown.open { display: block; }
+      .user-summary { display: grid; grid-template-columns: 40px 1fr; gap: 11px; padding: 15px; border-bottom: 1px solid var(--line); }
+      .user-summary .user-avatar { width: 40px; height: 40px; border-radius: 11px; }
+      .user-summary strong, .user-summary span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .user-summary strong { font-size: 13px; }
+      .user-summary span { color: #808aaa; font-size: 11px; }
+      .account-action { width: 100%; border: 0; display: flex; align-items: center; gap: 10px; padding: 11px 15px; color: #b9c0d8; background: transparent; text-align: left; cursor: pointer; font-size: 12px; }
+      .account-action:hover { color: #fff; background: rgba(255,255,255,.055); }
+      .sidebar-account {
+        display: none; margin-top: auto; padding: 12px 8px 3px; border-top: 1px solid var(--line);
+      }
+      .sidebar-account.visible { display: block; }
+      .sidebar-profile { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 10px; padding: 7px; border-radius: 10px; }
+      .sidebar-profile:hover { background: rgba(255,255,255,.045); }
+      .sidebar-profile-copy { min-width: 0; }
+      .sidebar-profile-copy strong, .sidebar-profile-copy span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .sidebar-profile-copy strong { font-size: 12px; }
+      .sidebar-profile-copy span { color: #717c9e; font-size: 9px; }
+      .chat-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+      #messages { width: 100%; flex: 1; overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #313b68 transparent; }
+      .welcome {
+        min-height: 100%;
+        width: min(680px, calc(100% - 40px));
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 45px 0 155px;
+        text-align: center;
+      }
+      .welcome-bot {
+        width: 64px;
+        height: 64px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 18px;
+        border: 1px solid rgba(164, 74, 255, .25);
+        border-radius: 18px;
+        background: linear-gradient(145deg, rgba(157, 48, 238, .22), rgba(64, 128, 255, .14));
+        box-shadow: 0 18px 45px rgba(79, 57, 218, .15);
+        font-size: 32px;
+      }
+      .welcome h1 { margin: 0; font-size: clamp(28px, 4vw, 36px); font-weight: 750; letter-spacing: -.04em; }
+      .welcome p { margin: 8px 0 0; color: var(--muted); }
+      .suggestions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 34px; }
+      .suggestion {
+        min-height: 76px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 15px 17px;
+        color: #c3c9de;
+        background: rgba(26, 35, 78, .58);
+        text-align: left;
+        font-size: 13px;
+        cursor: pointer;
+        transition: .2s;
+      }
+      .suggestion:hover { transform: translateY(-2px); border-color: rgba(125, 105, 255, .46); background: var(--panel-hover); color: #fff; }
+      .message-stream { max-width: 800px; margin: 0 auto; padding: 25px 24px 145px; }
+      .message-row { display: flex; margin: 23px 0; }
+      .message-row.user { justify-content: flex-end; }
+      .message-stack {
+        max-width: min(82%, 680px);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .message-row.user .message-stack { align-items: flex-end; }
+      .message-bubble {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        color: #e6e9f5;
+        background: rgba(18, 26, 60, .72);
+      }
+      .message-row.user .message-bubble { padding: 11px 16px; border-radius: 18px 18px 4px 18px; background: #182044; }
+      .message-row.assistant .message-bubble { width: 100%; border-radius: 16px 16px 16px 5px; }
+      .assistant-label { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; font-size: 13px; font-weight: 700; }
+      .assistant-dot { width: 25px; height: 25px; border-radius: 8px; font-size: 0; }
+      .assistant-dot::after { content: "●●"; font-size: 5px; letter-spacing: 1px; }
+      .message-content { display: block; }
+      .message-actions { min-height: 30px; display: flex; gap: 4px; padding: 7px 4px 0; }
+      .message-action {
+        width: 30px;
+        height: 30px;
+        border: 1px solid rgba(126, 141, 226, .2);
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        color: #dfe3f5;
+        background: rgba(12, 18, 48, .7);
+        cursor: pointer;
+      }
+      .message-action:hover { color: #fff; background: rgba(255,255,255,.06); }
+      .message-action svg { width: 18px; height: 18px; stroke: currentColor; }
+      .typing { display: inline-flex; gap: 5px; padding: 8px 0; }
+      .typing i { width: 6px; height: 6px; border-radius: 50%; background: #8b88ff; animation: bounce 1.2s infinite; }
+      .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+      @keyframes bounce { 0%,60%,100% { transform:translateY(0);opacity:.45 } 30% { transform:translateY(-5px);opacity:1 } }
+      .composer-area {
+        position: fixed;
+        left: 250px;
+        right: 0;
+        bottom: 0;
+        z-index: 20;
+        padding: 16px 20px 10px;
+        background: linear-gradient(180deg, transparent, var(--page) 26%);
+      }
+      .composer {
+        max-width: 800px;
+        margin: auto;
+        padding: 10px 11px 9px 16px;
+        border: 1px solid rgba(124, 138, 219, .29);
+        border-radius: 20px;
+        background: rgba(20, 27, 62, .96);
+        box-shadow: 0 14px 36px rgba(0,0,0,.25), 0 0 28px rgba(77, 74, 230, .06);
+      }
+      #messageInput { width:100%; min-height:28px; max-height:160px; display:block; resize:none; border:0; outline:0; padding:3px 2px 8px; color:#f7f8ff; background:transparent; line-height:1.5; }
+      #messageInput::placeholder { color:#737d9e; }
+      .composer-tools { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+      .tool-group { display:flex; align-items:center; gap:4px; }
+      .tool-button { height:34px; border:0; border-radius:999px; display:flex; align-items:center; gap:7px; padding:0 10px; color:#9da7c8; background:transparent; cursor:pointer; font-size:12px; }
+      .tool-button:hover { color:#fff; background:rgba(255,255,255,.055); }
+      #modelSelect { max-width:120px; border:0; outline:0; color:#aeb6d3; background:transparent; font-size:12px; cursor:pointer; }
+      #modelSelect option { background:#141b3e; }
+      #sendBtn { width:34px; height:34px; border:0; border-radius:10px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg,var(--purple),var(--blue)); cursor:pointer; }
+      #sendBtn:hover { filter:brightness(1.1); transform:scale(1.03); }
+      #sendBtn:disabled { opacity:.35; cursor:default; transform:none; }
+      .disclaimer { margin:7px auto 0; color:#687292; font-size:10px; text-align:center; }
+      .history-item { display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px; border-radius:9px; }
+      .history-item.active { background:rgba(105,87,255,.13); }
+      .history-item > button:first-child { min-width:0; text-align:left; }
+      .history-actions { display:flex; opacity:0; padding-right:4px; }
+      .history-item:hover .history-actions, .history-item.active .history-actions { opacity:1; }
+      .history-icon { width:27px; height:27px; border:0; border-radius:7px; display:grid; place-items:center; color:#7f89aa; background:transparent; cursor:pointer; font-size:12px; }
+      .history-icon:hover { color:#fff; background:rgba(255,255,255,.07); }
+      .workspace-overlay { position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(2,5,18,.72); backdrop-filter:blur(8px); }
+      .workspace-overlay.open { display:flex; }
+      .workspace-panel { width:min(760px,100%); max-height:min(720px,90vh); overflow:hidden; border:1px solid var(--line); border-radius:20px; background:#0d1433; box-shadow:0 30px 90px rgba(0,0,0,.55); }
+      .workspace-head { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:18px 20px; border-bottom:1px solid var(--line); }
+      .workspace-head h2 { margin:0; font-size:18px; }
+      .workspace-body { max-height:calc(90vh - 70px); overflow:auto; padding:20px; }
+      .workspace-empty { padding:48px 20px; color:#7f89aa; text-align:center; }
+      .workspace-form { display:flex; gap:10px; margin-bottom:18px; }
+      .workspace-input { min-width:0; flex:1; height:44px; border:1px solid var(--line); border-radius:10px; outline:0; padding:0 13px; color:#fff; background:#151d42; }
+      .workspace-input:focus { border-color:#7669ff; box-shadow:0 0 0 3px rgba(107,88,255,.13); }
+      .workspace-button { min-height:42px; border:0; border-radius:10px; padding:0 16px; color:#fff; background:linear-gradient(105deg,var(--purple),var(--blue)); cursor:pointer; font-weight:650; }
+      .workspace-button.secondary { border:1px solid var(--line); color:#cbd1e5; background:#151d42; }
+      .workspace-list { display:grid; gap:10px; }
+      .workspace-row { display:grid; grid-template-columns:1fr auto; align-items:center; gap:12px; padding:13px 14px; border:1px solid var(--line); border-radius:12px; background:#121a3c; }
+      .workspace-row strong, .workspace-row span { display:block; }
+      .workspace-row strong { font-size:13px; }
+      .workspace-row span { color:#7883a6; font-size:10px; }
+      .workspace-row-actions { display:flex; gap:6px; }
+      .image-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+      .image-card { overflow:hidden; border:1px solid var(--line); border-radius:13px; background:#121a3c; }
+      .image-card img { width:100%; aspect-ratio:1; display:block; object-fit:cover; background:#080d25; }
+      .image-card footer { padding:10px; }
+      .image-card p { height:32px; overflow:hidden; margin:0 0 8px; color:#aeb6d3; font-size:10px; }
+      .settings-grid { display:grid; gap:16px; }
+      .setting-card { padding:16px; border:1px solid var(--line); border-radius:13px; background:#121a3c; }
+      .setting-card h3 { margin:0 0 12px; font-size:14px; }
+      .toast { position:fixed; right:20px; bottom:20px; z-index:100; max-width:360px; display:none; border:1px solid var(--line); border-radius:11px; padding:11px 14px; color:#eef0fa; background:#151d42; box-shadow:0 16px 45px rgba(0,0,0,.35); font-size:12px; }
+      .toast.show { display:block; animation:toast-in .2s ease; }
+      .toast.error { border-color:rgba(251,113,133,.4); color:#fecdd3; }
+      @keyframes toast-in { from { opacity:0; transform:translateY(8px) } }
+      .mobile-only, .scrim { display:none; }
+      .hidden { display:none !important; }
+
+      @media (max-width: 760px) {
+        .mobile-only { display:grid; }
+        .sidebar { position:fixed; inset:0 auto 0 0; width:min(86vw,300px); transform:translateX(-105%); box-shadow:14px 0 40px rgba(0,0,0,.4); }
+        body.sidebar-open .sidebar { transform:translateX(0); }
+        .scrim { position:fixed; inset:0; z-index:25; background:rgba(2,5,17,.68); }
+        body.sidebar-open .scrim { display:block; }
+        .composer-area { left:0; padding-inline:10px; }
+        .topbar { padding-inline:10px; }
+        .login-link { display:none; }
+        .suggestions { grid-template-columns:1fr; }
+        .suggestion:nth-child(n+3) { display:none; }
+        .welcome { padding-bottom:170px; }
+        .message-stream { padding-inline:16px; }
+        .message-stack { max-width:92%; }
+        .tool-label { display:none; }
+        .workspace-form { flex-direction:column; }
+        .image-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-row">
+          <div class="brand"><span class="brand-mark"></span><span>NovaMind AI</span></div>
+          <button class="icon-btn" id="closeSidebarBtn" aria-label="Close sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+          </button>
+        </div>
+
+        <button id="newChatBtn" class="new-chat"><span>＋</span><span>New chat</span></button>
+
+        <nav class="sidebar-nav">
+          <button class="side-action active" id="homeBtn"><span class="side-icon">⌂</span><span>Home</span></button>
+          <button class="side-action" id="searchBtn"><span class="side-icon">▢</span><span>Chats</span></button>
+          <button class="side-action" id="documentsBtn"><span class="side-icon">▤</span><span>Documents</span></button>
+          <button class="side-action" id="imagesBtn"><span class="side-icon">▧</span><span>Images</span></button>
+          <button class="side-action" id="youtubeBtn" onclick="window.location.href='youtube-summarizer.html'"><span class="side-icon">▶</span><span>YouTube</span></button>
+          <button class="side-action" id="settingsBtn"><span class="side-icon">⚙</span><span>Settings</span></button>
+        </nav>
+
+        <div class="history-label">Recent chats</div>
+        <div id="chatList"></div>
+
+        <div id="guestPanel" class="guest-card">
+          <div class="flex items-center justify-between text-[11px]"><span class="text-[#7f89aa]">Free messages</span><strong><span id="guestRemaining">20</span>/20</strong></div>
+          <div class="guest-meter"><div id="guestMeterFill"></div></div>
+          <a href="login.html" class="login-button">Log in to continue</a>
+          <p class="mt-2 text-center text-[11px] text-[#697392]">New here? <a href="signup.html" class="text-[#a999ff]">Sign up free</a></p>
+        </div>
+        <div id="sidebarAccount" class="sidebar-account">
+          <div class="sidebar-profile">
+            <span class="user-avatar" data-user-initials>NA</span>
+            <span class="sidebar-profile-copy"><strong data-user-name>Nova user</strong><span data-user-email>Loading…</span></span>
+            <button class="icon-btn" data-logout-button title="Log out" aria-label="Log out">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="scrim" id="sidebarScrim"></div>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <div class="flex items-center gap-1">
+            <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Open sidebar">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="model-picker">
+              <button class="model-button" id="modelPickerBtn"><span id="activeModelLabel">Gemini 2.5 Flash</span> <span style="color:#7782a5">⌄</span></button>
+              <div class="model-menu" id="modelMenu">
+                <div class="model-menu-title">Choose a model</div>
+                <button class="model-option active" data-provider="gemini" data-model="gemini-2.5-flash" data-label="Gemini 2.5 Flash"><span class="model-logo">G</span><span class="model-copy"><strong>Gemini 2.5 Flash</strong><span>Fast, balanced Google model</span></span><span class="model-check">✓</span></button>
+                <button class="model-option" data-provider="gemini" data-model="gemini-2.5-pro" data-label="Gemini 2.5 Pro"><span class="model-logo">G</span><span class="model-copy"><strong>Gemini 2.5 Pro</strong><span>Advanced reasoning and coding</span></span><span class="model-check"></span></button>
+                <button class="model-option" data-provider="groq" data-model="llama-3.3-70b-versatile" data-label="Llama 3.3 70B"><span class="model-logo">L</span><span class="model-copy"><strong>Llama 3.3 70B</strong><span>Fast responses through Groq</span></span><span class="model-check"></span></button>
+                <button class="model-option" data-provider="groq" data-model="openai/gpt-oss-120b" data-label="GPT-OSS 120B"><span class="model-logo">O</span><span class="model-copy"><strong>GPT-OSS 120B</strong><span>Open-weight reasoning via Groq</span></span><span class="model-check"></span></button>
+                <button class="model-option" data-provider="ollama" data-model="mistral:latest" data-label="Ollama · Mistral"><span class="model-logo">◎</span><span class="model-copy"><strong>Ollama · Mistral</strong><span>Runs on your local computer</span></span><span class="model-check"></span></button>
+              </div>
+            </div>
+          </div>
+          <div class="top-actions" id="topGuestActions">
+            <a href="login.html" class="login-link">Log in</a>
+            <a href="signup.html" class="signup-link">Sign up free</a>
+          </div>
+          <div class="user-menu hidden" id="userMenu">
+            <button class="user-trigger" id="userMenuButton" aria-expanded="false">
+              <span class="user-avatar" data-user-initials>NA</span>
+              <span class="user-trigger-copy"><strong data-user-name>Nova user</strong><span>Signed in</span></span>
+              <span style="color:#7782a5">⌄</span>
+            </button>
+            <div class="user-dropdown" id="userDropdown">
+              <div class="user-summary">
+                <span class="user-avatar" data-user-initials>NA</span>
+                <span><strong data-user-name>Nova user</strong><span data-user-email>Loading…</span></span>
+              </div>
+              <button class="account-action" id="accountSettingsButton">⚙ Account settings</button>
+              <button class="account-action" data-logout-button>↪ Log out</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="chat-stage">
+          <div id="messages"></div>
+          <div class="composer-area">
+            <div class="composer">
+              <textarea id="messageInput" rows="1" placeholder="Type your message…"></textarea>
+              <div class="composer-tools">
+                <div class="tool-group">
+                  <button class="tool-button" id="attachBtn" title="Attach file">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                  <select id="modelSelect" aria-label="AI model">
+                    <option value="gemini|gemini-2.5-flash">Gemini 2.5 Flash</option>
+                    <option value="gemini|gemini-2.5-pro">Gemini 2.5 Pro</option>
+                    <option value="groq|llama-3.3-70b-versatile">Llama 3.3 70B</option>
+                    <option value="groq|openai/gpt-oss-120b">GPT-OSS 120B</option>
+                    <option value="ollama|mistral:latest">Ollama · Mistral</option>
+                  </select>
+                </div>
+                <div class="tool-group">
+                  <button class="tool-button" id="voiceBtn" title="Voice input">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg><span class="tool-label">Voice</span>
+                  </button>
+                  <button id="sendBtn" aria-label="Send message" disabled>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 7-7 7 7M12 19V5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="disclaimer">NovaMind AI can make mistakes. Please verify important information.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <input id="pdfFileInput" type="file" accept="application/pdf" hidden />
+    <div class="workspace-overlay" id="workspaceOverlay" role="dialog" aria-modal="true" aria-labelledby="workspaceTitle">
+      <section class="workspace-panel">
+        <header class="workspace-head"><h2 id="workspaceTitle">Workspace</h2><button class="icon-btn" id="closeWorkspaceBtn" aria-label="Close">✕</button></header>
+        <div class="workspace-body" id="workspaceBody"></div>
+      </section>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="assets/js/chat.js?v=20260626-12"></script>
+  </body>
+</html>

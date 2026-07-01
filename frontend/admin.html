@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin dashboard — NovaMind AI</title>
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <div class="admin-shell">
+      <aside class="admin-side">
+        <a class="logo" href="index.html"><span class="logo-mark"></span><span>NovaMind AI</span></a>
+        <nav><a class="active" href="admin.html">◫ Overview</a><a href="#">👥 Users</a><a href="#">◌ Activity</a><a href="#">⚙ Settings</a><a href="chat.html">← Back to chat</a></nav>
+      </aside>
+      <main class="admin-main">
+        <div class="admin-head"><div><p style="margin:0;color:var(--muted);font-size:13px">Workspace overview</p><h1>Admin dashboard</h1></div><a class="button" href="chat.html">Open chat</a></div>
+        <section id="adminStats" class="stats admin-stats"><div class="admin-stat"><span>Loading analytics…</span><strong>—</strong></div></section>
+        <section class="table-panel"><div class="table-title">Recent users</div><div id="usersList"><div class="user-row"><span>Loading user records…</span></div></div></section>
+      </main>
+    </div>
+    <script src="assets/js/admin.js"></script>
+  </body>
+</html>

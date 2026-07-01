@@ -1,0 +1,306 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="parchment" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f7d78b"/>
+      <stop offset=".45" stop-color="#d99e4d"/>
+      <stop offset="1" stop-color="#f4cf81"/>
+    </linearGradient>
+    <radialGradient id="sea" cx="50%" cy="55%" r="65%">
+      <stop offset="0" stop-color="#6fb9c7"/>
+      <stop offset="1" stop-color="#2b728f"/>
+    </radialGradient>
+    <filter id="softShadow"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#3a1d08" flood-opacity=".35"/></filter>
+    <style>
+      text { font-family: Georgia, 'Times New Roman', serif; }
+      .small { font-size: 13px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="#0e1329"/>
+  <rect x="18" y="18" width="1564" height="964" rx="34" fill="url(#parchment)" stroke="#5b2f0d" stroke-width="10"/>
+  <rect x="44" y="44" width="1512" height="912" rx="24" fill="none" stroke="#8b541f" stroke-width="3" stroke-dasharray="8 10"/>
+  <ellipse cx="800" cy="585" rx="540" ry="260" fill="url(#sea)" opacity=".32"/>
+  <path d="M 155 420, 610 360, 610 360 C 610 360, 1060 395, 1060 395 C 1060 395, 245 665, 245 665 C 245 665, 700 700, 700 700 C 700 700, 1140 660, 1140 660 C 1140 660, 360 860, 360 860 C 360 860, 900 850, 900 850 C 900 850, 1250 820, 1250 820" fill="none" stroke="#fff4ca" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" filter="url(#softShadow)"/>
+  <path d="M 155 420, 610 360, 610 360 C 610 360, 1060 395, 1060 395 C 1060 395, 245 665, 245 665 C 245 665, 700 700, 700 700 C 700 700, 1140 660, 1140 660 C 1140 660, 360 860, 360 860 C 360 860, 900 850, 900 850 C 900 850, 1250 820, 1250 820" fill="none" stroke="#b8652a" stroke-width="5" stroke-dasharray="10 16" stroke-linecap="round"/>
+  <g filter="url(#softShadow)">
+    <path d="M390 38h820l-45 92H435z" fill="#c88735" stroke="#5b2f0d" stroke-width="5"/>
+    <text x="800" y="82" text-anchor="middle" font-size="33" font-weight="900" fill="#4b2508">THE GRAND</text>
+    <text x="800" y="132" text-anchor="middle" font-size="56" font-weight="900" fill="#4b2508">COMPLETE PYTHON ROADMAP FOR AI ENGINEERI DEVELOPER'S</text>
+    <text x="800" y="178" text-anchor="middle" font-size="38" font-weight="900" fill="#4b2508">ROAD MAP</text>
+    <text x="800" y="210" text-anchor="middle" font-size="20" font-weight="800" fill="#5f3512">From Beginner to Advanced</text>
+  </g>
+  <g transform="translate(92 72)" filter="url(#softShadow)">
+    <circle cx="72" cy="72" r="54" fill="#f5d48b" stroke="#5b2f0d" stroke-width="4"/>
+    <text x="72" y="24" text-anchor="middle" font-size="25" font-weight="900" fill="#3b220c">N</text>
+    <text x="72" y="134" text-anchor="middle" font-size="25" font-weight="900" fill="#3b220c">S</text>
+    <text x="12" y="82" text-anchor="middle" font-size="25" font-weight="900" fill="#3b220c">W</text>
+    <text x="132" y="82" text-anchor="middle" font-size="25" font-weight="900" fill="#3b220c">E</text>
+    <path d="M72 18l17 54-17 54-17-54z" fill="#8b541f"/>
+    <path d="M18 72l54-17 54 17-54 17z" fill="#c88735"/>
+  </g>
+  <g filter="url(#softShadow)">
+    <rect x="1350" y="70" width="160" height="145" rx="14" fill="#f6d894" stroke="#6b3e16" stroke-width="3"/>
+    <text x="1430" y="102" text-anchor="middle" font-size="23" font-weight="900" fill="#2b1b0b">LEGEND</text>
+    <text x="1372" y="134" class="small" fill="#2b1b0b">▣ Concept / Topic</text>
+    <text x="1372" y="162" class="small" fill="#2b1b0b">⚙ Tool / Tech</text>
+    <text x="1372" y="190" class="small" fill="#2b1b0b">⚑ Milestone</text>
+  </g>
+  
+          <g filter="url(#softShadow)">
+            <circle cx="52" cy="260" r="27" fill="#4f8f3a" stroke="#f8e6aa" stroke-width="4"/>
+            <text x="52" y="269" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">1</text>
+            <rect x="85" y="240" width="330" height="42" rx="10" fill="#4f8f3a" stroke="#4a260c" stroke-width="2"/>
+            <text x="100" y="267" font-size="20" font-weight="900" fill="#fff">PYTHON BASICS</text>
+            
+      <g>
+        <rect x="80" y="304" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="92" y="322" class="">Environment Setup</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="235" y="304" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="247" y="322" class="">Variables &amp; Data</tspan><tspan x="247" y="338" class="">Types</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="80" y="359" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="92" y="377" class="">Operators &amp; I/O</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="235" y="359" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="247" y="377" class="">Basic Scripting</tspan></text>
+      </g>
+    
+          </g>
+        
+          <g filter="url(#softShadow)">
+            <circle cx="502" cy="225" r="27" fill="#24756d" stroke="#f8e6aa" stroke-width="4"/>
+            <text x="502" y="234" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">2</text>
+            <rect x="535" y="205" width="330" height="42" rx="10" fill="#24756d" stroke="#4a260c" stroke-width="2"/>
+            <text x="550" y="232" font-size="20" font-weight="900" fill="#fff">CONTROL FLOW &amp; FUNCTIONS</text>
+            
+      <g>
+        <rect x="530" y="269" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="542" y="287" class="">Conditionals</tspan><tspan x="542" y="303" class="">(if/else)</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="685" y="269" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="697" y="287" class="">Loops (for/while)</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="530" y="324" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="542" y="342" class="">Functions &amp; Scope</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="685" y="324" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="697" y="342" class="">Modules &amp; Packages</tspan></text>
+      </g>
+    
+          </g>
+        
+          <g filter="url(#softShadow)">
+            <circle cx="952" cy="260" r="27" fill="#1e6fa8" stroke="#f8e6aa" stroke-width="4"/>
+            <text x="952" y="269" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">3</text>
+            <rect x="985" y="240" width="330" height="42" rx="10" fill="#1e6fa8" stroke="#4a260c" stroke-width="2"/>
+            <text x="1000" y="267" font-size="20" font-weight="900" fill="#fff">ADVANCED DATA STRUCTURES &amp; OOP</text>
+            
+      <g>
+        <rect x="980" y="304" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="992" y="322" class="">Lists, Dicts,</tspan><tspan x="992" y="338" class="">Sets, Tuples</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="1135" y="304" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="1147" y="322" class="">File Handling</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="980" y="359" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="992" y="377" class="">Error Management</tspan><tspan x="992" y="393" class="">(try-except)</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="1135" y="359" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="1147" y="377" class="">Classes &amp; Objects</tspan></text>
+      </g>
+    
+          </g>
+        
+          <g filter="url(#softShadow)">
+            <circle cx="102" cy="570" r="27" fill="#6f4b9e" stroke="#f8e6aa" stroke-width="4"/>
+            <text x="102" y="579" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">4</text>
+            <rect x="135" y="550" width="330" height="42" rx="10" fill="#6f4b9e" stroke="#4a260c" stroke-width="2"/>
+            <text x="150" y="577" font-size="20" font-weight="900" fill="#fff">PYTHONIC &amp; ADVANCED FEATURES</text>
+            
+      <g>
+        <rect x="130" y="614" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="142" y="632" class="">Decorators &amp;</tspan><tspan x="142" y="648" class="">Generators</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="285" y="614" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="297" y="632" class="">Context Managers</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="130" y="669" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="142" y="687" class="">Lambda &amp;</tspan><tspan x="142" y="703" class="">Comprehensions</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="285" y="669" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="297" y="687" class="">Basic API</tspan><tspan x="297" y="703" class="">Interaction</tspan></text>
+      </g>
+    
+          </g>
+        
+          <g filter="url(#softShadow)">
+            <circle cx="592" cy="585" r="27" fill="#c5681b" stroke="#f8e6aa" stroke-width="4"/>
+            <text x="592" y="594" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">5</text>
+            <rect x="625" y="565" width="330" height="42" rx="10" fill="#c5681b" stroke="#4a260c" stroke-width="2"/>
+            <text x="640" y="592" font-size="20" font-weight="900" fill="#fff">DATA ANALYSIS WITH PYTHON</text>
+            
+      <g>
+        <rect x="620" y="629" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="632" y="647" class="">NumPy Fundamentals</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="775" y="629" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="787" y="647" class="">Pandas for Data</tspan><tspan x="787" y="663" class="">Manipulation</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="620" y="684" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="632" y="702" class="">Data Visualization</tspan><tspan x="632" y="718" class="">(Matplotlib)</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="775" y="684" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="787" y="702" class="">Jupyter Ecosystem</tspan></text>
+      </g>
+    
+          </g>
+        
+          <g filter="url(#softShadow)">
+            <circle cx="1032" cy="565" r="27" fill="#80532a" stroke="#f8e6aa" stroke-width="4"/>
+            <text x="1032" y="574" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">6</text>
+            <rect x="1065" y="545" width="330" height="42" rx="10" fill="#80532a" stroke="#4a260c" stroke-width="2"/>
+            <text x="1080" y="572" font-size="20" font-weight="900" fill="#fff">INTRODUCTION TO MACHINE LEARNING</text>
+            
+      <g>
+        <rect x="1060" y="609" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="1072" y="627" class="">ML Fundamentals &amp;</tspan><tspan x="1072" y="643" class="">Concepts</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="1215" y="609" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="1227" y="627" class="">Scikit-learn</tspan><tspan x="1227" y="643" class="">Essentials</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="1060" y="664" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="1072" y="682" class="">Supervised</tspan><tspan x="1072" y="698" class="">Learning</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="1215" y="664" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="1227" y="682" class="">Unsupervised</tspan><tspan x="1227" y="698" class="">Learning</tspan></text>
+      </g>
+    
+          </g>
+        
+          <g filter="url(#softShadow)">
+            <circle cx="177" cy="805" r="27" fill="#a83228" stroke="#f8e6aa" stroke-width="4"/>
+            <text x="177" y="814" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">7</text>
+            <rect x="210" y="785" width="330" height="42" rx="10" fill="#a83228" stroke="#4a260c" stroke-width="2"/>
+            <text x="225" y="812" font-size="20" font-weight="900" fill="#fff">DEEP LEARNING WITH FRAMEWORKS</text>
+            
+      <g>
+        <rect x="205" y="849" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="217" y="867" class="">Neural Networks</tspan><tspan x="217" y="883" class="">Basics</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="360" y="849" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="372" y="867" class="">TensorFlow/PyTorch</tspan><tspan x="372" y="883" class="">Intro</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="205" y="904" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="217" y="922" class="">Keras API Usage</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="360" y="904" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="372" y="922" class="">Model Training &amp;</tspan><tspan x="372" y="938" class="">Evaluation</tspan></text>
+      </g>
+    
+          </g>
+        
+          <g filter="url(#softShadow)">
+            <circle cx="802" cy="795" r="27" fill="#c18421" stroke="#f8e6aa" stroke-width="4"/>
+            <text x="802" y="804" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">8</text>
+            <rect x="835" y="775" width="330" height="42" rx="10" fill="#c18421" stroke="#4a260c" stroke-width="2"/>
+            <text x="850" y="802" font-size="20" font-weight="900" fill="#fff">MLOPS AND DEPLOYMENT</text>
+            
+      <g>
+        <rect x="830" y="839" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="842" y="857" class="">Model Versioning &amp;</tspan><tspan x="842" y="873" class="">Tracking</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="985" y="839" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="997" y="857" class="">Containerization</tspan><tspan x="997" y="873" class="">(Docker)</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="830" y="894" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="842" y="912" class="">API Development</tspan><tspan x="842" y="928" class="">(Flask/FastAPI)</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="985" y="894" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="997" y="912" class="">Cloud ML Services</tspan><tspan x="997" y="928" class="">Overview</tspan></text>
+      </g>
+    
+          </g>
+        
+          <g filter="url(#softShadow)">
+            <circle cx="1132" cy="780" r="27" fill="#996018" stroke="#f8e6aa" stroke-width="4"/>
+            <text x="1132" y="789" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">9</text>
+            <rect x="1165" y="760" width="330" height="42" rx="10" fill="#996018" stroke="#4a260c" stroke-width="2"/>
+            <text x="1180" y="787" font-size="20" font-weight="900" fill="#fff">ADVANCED AI ENGINEERING TOPICS</text>
+            
+      <g>
+        <rect x="1160" y="824" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="1172" y="842" class="">Reinforcement</tspan><tspan x="1172" y="858" class="">Learning</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="1315" y="824" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="1327" y="842" class="">Natural Language</tspan><tspan x="1327" y="858" class="">Processing (NLP</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="1160" y="879" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="1172" y="897" class="">Computer Vision</tspan><tspan x="1172" y="913" class="">(CV)</tspan></text>
+      </g>
+    
+      <g>
+        <rect x="1315" y="879" width="145" height="44" rx="8" fill="#fff6da" stroke="#6b3e16" stroke-width="2"/>
+        <text font-size="15" font-weight="800" fill="#2b1b0b"><tspan x="1327" y="897" class="">Responsible AI</tspan><tspan x="1327" y="913" class="">Practices</tspan></text>
+      </g>
+    
+          </g>
+        
+  <g filter="url(#softShadow)">
+    <rect x="44" y="845" width="145" height="92" rx="10" fill="#f6d894" stroke="#6b3e16" stroke-width="3"/>
+    <text x="62" y="880" font-size="17" font-weight="900" fill="#2b1b0b">Keep Building.</text>
+    <text x="62" y="905" font-size="17" font-weight="900" fill="#2b1b0b">Keep Learning.</text>
+    <text x="62" y="930" font-size="17" font-weight="900" fill="#2b1b0b">Keep Growing.</text>
+  </g>
+</svg>

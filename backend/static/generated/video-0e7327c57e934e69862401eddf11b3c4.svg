@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#10183f"/>
+      <stop offset=".5" stop-color="#5b35e6"/>
+      <stop offset="1" stop-color="#1fa7c8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#020617" flood-opacity=".35"/></filter>
+    <style>
+      text { font-family: Inter, Segoe UI, Arial, sans-serif; }
+      .orb { animation: float 5s ease-in-out infinite alternate; }
+      .orb2 { animation-delay: -1.6s; }
+      .orb3 { animation-delay: -3s; }
+      .path { stroke-dasharray: 18 18; animation: dash 6s linear infinite; }
+      .card { animation: rise 4s ease-in-out infinite alternate; }
+      @keyframes float { from { transform: translateY(18px) scale(.96); } to { transform: translateY(-18px) scale(1.03); } }
+      @keyframes dash { to { stroke-dashoffset: -220; } }
+      @keyframes rise { from { transform: translateY(8px); } to { transform: translateY(-8px); } }
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle class="orb" cx="230" cy="170" r="150" fill="url(#glow)"/>
+  <circle class="orb orb2" cx="1010" cy="210" r="190" fill="url(#glow)"/>
+  <circle class="orb orb3" cx="640" cy="620" r="240" fill="url(#glow)"/>
+  <path class="path" d="M70 520 C300 330, 465 650, 640 420 S960 180, 1210 335" fill="none" stroke="#ffffff" stroke-opacity=".72" stroke-width="9" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <rect class="card" x="170" y="120" width="940" height="420" rx="34" fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-opacity=".34"/>
+    <text x="640" y="220" text-anchor="middle" font-size="54" font-weight="900" fill="#ffffff">**Title:** The World&#x27;S Smartest Cat Thinks</text>
+    <text x="640" y="282" text-anchor="middle" font-size="24" font-weight="700" fill="#dbeafe">AI generated animated visual</text>
+    <foreignObject x="260" y="325" width="760" height="130">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="color:#eef2ff;font:600 24px/1.45 Inter,Segoe UI,Arial;text-align:center;">**Title:** The World&#x27;s Smartest Cat Thinks It&#x27;s Human  **Prompt:**  Create a hilarious, cinematic, ultra-realistic 4K video about an orange tabby cat that genuinely believes it is </div>
+    </foreignObject>
+    <rect x="500" y="474" width="280" height="54" rx="27" fill="#ffffff" fill-opacity=".18" stroke="#ffffff" stroke-opacity=".4"/>
+    <text x="640" y="509" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">Open-source fallback</text>
+  </g>
+  <text x="640" y="680" text-anchor="middle" font-size="16" font-weight="700" fill="#bfdbfe">Generated locally as animated SVG because free hosted video APIs require keys or GPU infrastructure.</text>
+</svg>

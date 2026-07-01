@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in — NovaMind AI</title>
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <section class="auth-art">
+        <a class="logo" href="index.html"><span class="logo-mark"></span><span>NovaMind AI</span></a>
+        <div class="auth-message">
+          <div class="eyebrow">✦ Welcome back</div>
+          <h1>Pick up where your <span class="gradient-text">ideas left off.</span></h1>
+          <p>Your chats, documents, and creative work are waiting in one focused workspace.</p>
+          <div class="mini-features">
+            <div class="mini-feature"><div class="feature-icon">◌</div><div><strong>Saved conversations</strong><span>Continue any thread</span></div></div>
+            <div class="mini-feature"><div class="feature-icon">◇</div><div><strong>Multiple models</strong><span>Choose the right engine</span></div></div>
+          </div>
+        </div>
+        <p class="auth-quote">“The best interface is the one that helps thought keep moving.”</p>
+      </section>
+      <section class="auth-panel">
+        <div class="auth-card">
+          <a class="logo" href="index.html" style="margin-bottom:38px"><span class="logo-mark"></span><span>NovaMind AI</span></a>
+          <h2>Welcome back</h2>
+          <p>Log in to continue to your workspace.</p>
+          <div id="limitMessage" class="card" style="display:none;padding:12px 14px;margin-bottom:18px;color:#fcd34d;font-size:13px">You’ve used your 20 free messages. Log in to continue chatting.</div>
+          <form id="loginForm" class="form">
+            <div class="field"><label for="email">Email address</label><input class="input" id="email" type="email" placeholder="you@example.com" autocomplete="email" required /></div>
+            <div class="field"><div class="form-row"><label for="password">Password</label><a class="subtle-link" href="forgot-password.html">Forgot password?</a></div><input class="input" id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required /></div>
+            <div class="field" id="twoFactorLoginField" style="display:none"><label for="otpCode">Microsoft Authenticator code</label><input class="input" id="otpCode" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Enter 6-digit code" autocomplete="one-time-code" /></div>
+            <button class="button button-primary" type="submit">Log in</button>
+          </form>
+          <div class="divider">or</div>
+          <button class="button" id="googleLoginBtn" style="width:100%" type="button">G&nbsp; Continue with Google</button>
+          <p class="auth-switch">New to Nova? <a class="subtle-link" href="signup.html">Create a free account</a></p>
+          <p class="auth-switch"><a class="subtle-link" href="chat.html">Continue as guest</a></p>
+        </div>
+      </section>
+    </main>
+    <script src="assets/js/auth.js?v=20260626-2"></script>
+    <script>
+      if (new URLSearchParams(location.search).get('limit') === 'reached') {
+        document.getElementById('limitMessage').style.display = 'block';
+      }
+    </script>
+  </body>
+</html>
